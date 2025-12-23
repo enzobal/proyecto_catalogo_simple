@@ -1,0 +1,15 @@
+{% extends 'public/base_public.html' %}
+
+{% block title %}Crear producto{% endblock %}
+
+{% block contenido %}
+
+<h1 class="mb-4">Crear producto</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+
+{% endblock %}

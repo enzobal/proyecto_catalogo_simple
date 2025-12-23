@@ -1,0 +1,159 @@
+{% extends 'public/base_public.html' %}
+{% load static %}
+{% block contenido %}
+
+<style>
+/* ================= CONTENEDOR GENERAL ================= */
+.catalogo-wrapper {
+    padding: 60px 30px;
+    background: linear-gradient(180deg, #f4f6fb, #ffffff);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= TÍTULO ================= */
+.catalogo-title {
+    font-size: 2.6rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 55px;
+    letter-spacing: 1.5px;
+    background: linear-gradient(45deg, #4a6cff, #00c6ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= CARD ================= */
+.card-category {
+    position: relative;
+    height: 100%;
+    padding-top: 95px;
+    border-radius: 22px;
+    background: #ffffff;
+    transition: all .4s ease;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* ================= HOVER ================= */
+.card-category:hover {
+    transform: translateY(-12px);
+    box-shadow:
+        0 35px 60px rgba(0,0,0,0.18);
+}
+
+/* ================= BORDE SUTIL ================= */
+.card-category::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(74,108,255,.45), rgba(0,198,255,.45));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.card-category:hover::before {
+    opacity: 1;
+}
+
+/* ================= IMAGEN FLOTANTE ================= */
+.category-img-wrapper {
+    position: absolute;
+    top: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 25px 45px rgba(0,0,0,.25);
+}
+
+.category-img-wrapper img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ================= TEXTO ================= */
+.card-body {
+    text-align: center;
+    padding: 30px 18px 35px;
+}
+
+.card-body h5 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #2c2c44;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.card-body p {
+    font-size: .9rem;
+    color: #6c6f86;
+    margin: 0;
+}
+
+/* ================= LINK ================= */
+.card-category a {
+    text-decoration: none;
+    color: inherit;
+}
+</style>
+
+<div class="catalogo-wrapper">
+
+    <h1 class="catalogo-title">Categorías</h1>
+
+    <div class="row justify-content-center">
+
+        {% for cat in categorias %}
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-5">
+
+            <div class="card-category">
+
+                {% if cat.slug %}
+                    <a href="{% url 'productos_por_categoria' cat.slug %}">
+                {% else %}
+                    <a href="javascript:void(0)">
+                {% endif %}
+
+                    <div class="category-img-wrapper">
+                        {% if cat.imagen %}
+                            <img src="{{ cat.imagen.url }}" alt="{{ cat.nombre }}">
+                        {% else %}
+                            <img src="{% static 'img/sin_imagen.png' %}">
+                        {% endif %}
+                    </div>
+
+                </a>
+
+                <div class="card-body">
+                    <h5>{{ cat.nombre }}</h5>
+
+                    {% if cat.descripcion %}
+                        <p>{{ cat.descripcion|truncatechars:60 }}</p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

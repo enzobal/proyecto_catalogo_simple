@@ -1,0 +1,35 @@
+{% extends "public/base_public.html" %}
+{% load static %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="width: 380px; border-radius: 15px;">
+        
+        <h3 class="text-center mb-4">Iniciar sesión</h3>
+
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                Usuario o contraseña incorrectos
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Usuario</label>
+                {{ form.username }}
+            </div>
+
+            <div class="mb-3">
+                <label>Contraseña</label>
+                {{ form.password }}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Entrar
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

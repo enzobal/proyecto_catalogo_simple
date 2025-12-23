@@ -1,0 +1,161 @@
+{% extends 'public/base_public.html' %}
+{% load static %}
+
+{% block contenido %}
+
+<style>
+/* ===== FONDO GENERAL ===== */
+.catalogo-wrapper {
+    background: radial-gradient(circle at top, #ffffff, #e9ecf1);
+    padding: 60px 30px;
+    min-height: 100vh;
+}
+
+/* ===== TÍTULO ===== */
+.catalogo-title {
+    text-align: center;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    color: #111;
+    text-transform: uppercase;
+}
+
+/* ===== CARD CONTENEDORA ===== */
+.product-card {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff, #f1f1f1);
+    border-radius: 18px;
+    padding-top: 90px;
+    height: 100%;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: all 0.4s ease;
+    box-shadow:
+        0 18px 35px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* ===== EFECTO HOVER 3D ===== */
+.product-card:hover {
+    transform: translateY(-14px) rotateX(6deg);
+    box-shadow:
+        0 35px 60px rgba(0,0,0,0.30),
+        0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== IMAGEN FLOTANTE ===== */
+.product-img-wrapper {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(60px);
+    width: 80%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow:
+        0 25px 45px rgba(0,0,0,0.25);
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrapper {
+    transform: translateX(-50%) translateY(-6px) translateZ(80px);
+}
+
+.product-img-wrapper img {
+    max-height: 180px;
+    object-fit: contain;
+}
+
+/* ===== CUERPO ===== */
+.product-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #222;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+/* ===== BOTÓN ===== */
+.product-btn {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #111, #333);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.35);
+    transition: all 0.3s ease;
+}
+
+.product-btn:hover {
+    background: linear-gradient(145deg, #000, #222);
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.45);
+    transform: translateY(-2px);
+}
+</style>
+
+<div class="catalogo-wrapper">
+
+    <h1 class="catalogo-title">
+        Catálogo de Productos – {{ categoria.nombre }} <br>
+        <br>
+
+        
+    </h1>
+
+    <div class="row justify-content-center">
+
+        {% for producto in productos %}
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-5">
+
+            <div class="product-card">
+
+                <div class="product-img-wrapper">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" class="img-fluid" alt="{{ producto.nombre }}">
+                    {% else %}
+                        <img src="{% static 'img/sin_imagen.png' %}" class="img-fluid">
+                    {% endif %}
+                </div>
+
+                <div class="product-body">
+                    <div class="product-name">{{ producto.nombre }}</div>
+                    <div class="product-price">${{ producto.precio }}</div>
+
+                    <a href="{% url 'detalle_producto' producto.slug %}" class="product-btn">
+                        VER PRODUCTO
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

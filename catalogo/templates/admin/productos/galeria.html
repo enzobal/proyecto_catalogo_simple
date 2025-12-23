@@ -1,0 +1,41 @@
+{% extends 'public/base_public.html' %}
+
+{% block title %}Galería de {{ producto.nombre }}{% endblock %}
+
+{% block contenido %}
+
+<h2 class="mb-3">Galería de imágenes: {{ producto.nombre }}</h2>
+
+<a href="{% url 'admin_lista_productos' %}" class="btn btn-secondary mb-3">Volver</a>
+
+<hr>
+
+<h4>Agregar nueva imagen</h4>
+<form method="POST" enctype="multipart/form-data" class="mb-5">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Subir imagen</button>
+</form>
+
+<h4>Imágenes existentes</h4>
+<div class="row">
+    {% for img in imagenes %}
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <img src="{{ img.imagen.url }}" class="card-img-top">
+
+                <div class="card-body">
+                    <p>{{ img.descripcion }}</p>
+                    <a href="{% url 'admin_eliminar_imagen' producto.id img.id %}" class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+        <p>No hay imágenes adicionales aún.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel Admin{% endblock %}</title>
+
+    <!-- ADMIN LTE -->
+    <link rel="stylesheet" href="{% static 'adminlte/dist/css/adminlte.css' %}">
+    <link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- NAVBAR -->
+    {% include "admin/components/navbar.html" %}
+
+    <!-- SIDEBAR -->
+    {% include "admin/components/sidebar.html" %}
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="content-wrapper">
+        <section class="content pt-3">
+            <div class="container-fluid">
+                {% block contenido %}
+                {% endblock %}
+            </div>
+        </section>
+    </div>
+
+</div>
+
+<script src="{% static 'adminlte/plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'adminlte/dist/js/adminlte.min.js' %}"></script>
+
+</body>
+</html>

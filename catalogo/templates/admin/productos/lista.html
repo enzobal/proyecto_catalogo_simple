@@ -1,0 +1,64 @@
+{% extends 'public/base_public.html' %}
+{% load static %}
+
+{% block title %}Productos{% endblock %}
+
+{% block contenido %}
+<h1 class="mb-4">Listado de productos</h1>
+
+<a href="{% url 'admin_crear_producto' %}" class="btn btn-primary mb-3">Crear producto</a>
+<a href="{% url 'lista_categorias' %}" class="btn btn-secondary mb-3">
+    <i class="fa fa-tags"></i> Administrar Categorías
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Categoría</th>  <!-- 🔥 NUEVA COLUMNA -->
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        {% for producto in productos %}
+        <tr>
+            <td>
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" width="60">
+                {% else %}
+                    <img src="{% static 'img/nemesis1.jpg' %}" width="60">
+                {% endif %}
+            </td>
+
+            <td>{{ producto.nombre }}</td>
+
+            <!-- 🔥 MOSTRAR CATEGORÍA -->
+            <td>
+                {% if producto.categoria %}
+                    <span class="badge bg-info">{{ producto.categoria.nombre }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">Sin categoría</span>
+                {% endif %}
+            </td>
+
+            <td>${{ producto.precio }}</td>
+
+            <td>
+                <a href="{% url 'admin_editar_producto' producto.id %}" class="btn btn-warning btn-sm">Editar</a>
+
+                <a href="{% url 'admin_eliminar_producto' producto.id %}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Eliminar producto?')">Eliminar</a>
+
+                <a href="{% url 'admin_galeria_producto' producto.id %}" 
+                   class="btn btn-info btn-sm">Galería</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}

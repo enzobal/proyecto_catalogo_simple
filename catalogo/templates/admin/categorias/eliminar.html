@@ -1,0 +1,28 @@
+{% extends "public/base_public.html" %}
+
+{% block contenido %}
+<div class="container-fluid">
+
+    <div class="card mt-5 border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3 class="card-title">Eliminar Categoría</h3>
+        </div>
+
+        <div class="card-body">
+            <p class="fs-5">
+                ¿Estás seguro de que querés eliminar la categoría <strong>{{ categoria.nombre }}</strong>?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa fa-trash"></i> Sí, eliminar
+                </button>
+                <a href="{% url 'lista_categorias' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

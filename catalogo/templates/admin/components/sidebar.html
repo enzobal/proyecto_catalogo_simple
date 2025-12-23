@@ -1,0 +1,77 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+
+    <a href="{% url 'admin_dashboard' %}" class="brand-link text-center">
+        <span class="brand-text font-weight-light">ADMIN</span>
+    </a>
+
+    <div class="sidebar">
+
+        <nav class="mt-3">
+            <ul class="nav nav-pills nav-sidebar flex-column"
+    data-widget="treeview"
+    role="menu"
+    data-accordion="false">
+
+
+                <!-- DASHBOARD -->
+                <li class="nav-item">
+                    <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                        <i class="nav-icon fas fa-home"></i>
+                        <p>Inicio</p>
+                    </a>
+                </li>
+
+                <!-- PRODUCTOS -->
+                <li class="nav-header">PRODUCTOS</li>
+
+                <li class="nav-item">
+                    <a href="{% url 'admin_lista_productos' %}" class="nav-link">
+                        <i class="nav-icon fas fa-box"></i>
+                        <p>Listado de Productos</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{% url 'admin_crear_producto' %}" class="nav-link">
+                        <i class="nav-icon fas fa-plus"></i>
+                        <p>Crear Producto</p>
+                    </a>
+                </li>
+
+                <!-- CATEGORÍAS -->
+                <li class="nav-header">CATEGORÍAS</li>
+
+                <li class="nav-item">
+                    <a href="{% url 'lista_categorias' %}" class="nav-link">
+                        <i class="nav-icon fas fa-tags"></i>
+                        <p>Lista de Categorías</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{% url 'crear_categoria' %}" class="nav-link">
+                        <i class="nav-icon fas fa-plus-circle"></i>
+                        <p>Crear Categoría</p>
+                    </a>
+                </li>
+
+                <!-- SALIR A CATÁLOGO PÚBLICO -->
+                <li class="nav-header">PUBLICO</li>
+                <li class="nav-item">
+                    <a href="{% url 'catalogo_publico' %}" class="nav-link" >
+                        <i class="nav-icon fas fa-store"></i>
+                        <p>Ver Catálogo (productos)</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'catalogo_categorias' %}" class="nav-link" >
+                        <i class="nav-icon fas fa-store"></i>
+                        <p>Catálogo Por Categorias</p>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+</aside>
